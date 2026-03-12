@@ -1,0 +1,116 @@
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Sora";
+  src: url("/assets/fonts/Sora.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark charcoal + amber gold palette */
+    --background: 0.12 0.008 265;
+    --foreground: 0.94 0.008 95;
+
+    --card: 0.16 0.01 265;
+    --card-foreground: 0.94 0.008 95;
+
+    --popover: 0.16 0.01 265;
+    --popover-foreground: 0.94 0.008 95;
+
+    --primary: 0.78 0.16 75;
+    --primary-foreground: 0.12 0.008 265;
+
+    --secondary: 0.22 0.015 265;
+    --secondary-foreground: 0.94 0.008 95;
+
+    --muted: 0.22 0.015 265;
+    --muted-foreground: 0.58 0.03 265;
+
+    --accent: 0.55 0.15 200;
+    --accent-foreground: 0.94 0.008 95;
+
+    --destructive: 0.55 0.22 27;
+    --destructive-foreground: 0.94 0.008 95;
+
+    --border: 0.22 0.015 265;
+    --input: 0.22 0.015 265;
+    --ring: 0.78 0.16 75;
+
+    --radius: 0.5rem;
+
+    --chart-1: 0.78 0.16 75;
+    --chart-2: 0.55 0.15 200;
+    --chart-3: 0.65 0.18 150;
+    --chart-4: 0.7 0.14 320;
+    --chart-5: 0.6 0.2 30;
+
+    --sidebar: 0.14 0.01 265;
+    --sidebar-foreground: 0.94 0.008 95;
+    --sidebar-primary: 0.78 0.16 75;
+    --sidebar-primary-foreground: 0.12 0.008 265;
+    --sidebar-accent: 0.22 0.015 265;
+    --sidebar-accent-foreground: 0.94 0.008 95;
+    --sidebar-border: 0.22 0.015 265;
+    --sidebar-ring: 0.78 0.16 75;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Sora", sans-serif;
+  }
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(0.78 0.16 75),
+      oklch(0.88 0.18 90)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-num {
+    font-family: "Fraunces", serif;
+    font-size: clamp(5rem, 12vw, 10rem);
+    font-weight: 800;
+    line-height: 1;
+    color: oklch(0.22 0.015 265);
+    letter-spacing: -0.04em;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .noise-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+}
